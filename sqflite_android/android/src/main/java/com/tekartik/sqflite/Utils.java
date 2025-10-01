@@ -105,33 +105,18 @@ public class Utils {
     }
 
     static Locale localOf(String language, String country, String variant) {
-        // SDK 36 is the minimum supported version
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
-            // For Android versions before 36, we can use the standard Locale constructor
-            return Locale.of(language, country, variant);
-        } else {
-            // For Android versions before 36, we can use the standard Locale constructor
-            @SuppressWarnings("deprecation")
-            Locale locale = new Locale(language, country, variant);
-            return locale;
-        }
+        // Use the standard Locale constructor for compatibility with current Android SDKs
+        @SuppressWarnings("deprecation")
+        Locale locale = new Locale(language, country, variant);
+        return locale;
     }
 
     public static long getThreadId(Thread thread) {
-        // SDK 36 is the minimum supported version
-        // Build.VERSION_CODES.BAKLAVA is Android 36
-        // for when Thread.threadId() is definitely available and getId() is deprecated.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) { // Android 13 (API 33) and above
-            // Use the new, recommended method
-            return thread.threadId();
-        } else {
-            // For older Android versions where threadId() might not be available
-            // and getId() is still the primary way to get a thread ID.
-            // Suppress the deprecation warning for this specific line.
-            @SuppressWarnings("deprecation")
-            long id = thread.getId();
-            return id;
-        }
+        // Use getId() for compatibility with current Android SDKs
+        // threadId() is only available in future Android versions
+        @SuppressWarnings("deprecation")
+        long id = thread.getId();
+        return id;
     }
 
 }
